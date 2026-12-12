@@ -2,9 +2,15 @@ name: Comment Commands
 
 on: issue_comment
 
+permissions:
+  contents: read
+
 jobs:
   points:
     runs-on: ubuntu-18.04
+    permissions:
+      issues: write
+      pull-requests: write
     if: startsWith(github.event.comment.body, '/points')
 
     steps:
@@ -66,6 +72,10 @@ jobs:
   # merge rather than on comment.
   backport:
     runs-on: ubuntu-18.04
+    permissions:
+      contents: write
+      pull-requests: write
+      issues: write
     if: github.event.issue.pull_request && startsWith(github.event.comment.body, '/backport')
     steps:
     - name: Extract Command

@@ -18,6 +18,9 @@ env:
   DOCKER_USR: ${{ secrets.DOCKER_USR }}
   AWS_USR: ${{ secrets.AWS_USR }}
 
+permissions:
+  contents: read
+
 jobs:
   promote-artifacts:
     runs-on: ubuntu-18.04
