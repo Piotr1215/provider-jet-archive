@@ -20,9 +20,15 @@ env:
   DOCKER_USR: ${{ secrets.DOCKER_USR }}
   AWS_USR: ${{ secrets.AWS_USR }}
 
+permissions:
+  contents: read
+
 jobs:
   detect-noop:
     runs-on: ubuntu-18.04
+    permissions:
+      actions: read
+      contents: read
     outputs:
       noop: ${{ steps.noop.outputs.should_skip }}
     steps:

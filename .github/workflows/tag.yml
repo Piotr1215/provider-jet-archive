@@ -10,9 +10,14 @@ on:
         description: 'Tag message'
         required: true
 
+permissions:
+  contents: read
+
 jobs:
   create-tag:
     runs-on: ubuntu-18.04
+    permissions:
+      contents: write
 
     steps:
       - name: Checkout
